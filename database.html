@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asteroid Close Approaches (1960-2060) - Database</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-14">
+      <a href="index.html" class="font-bold text-blue-400">Asteroid Observatory</a>
+      <nav class="hidden md:flex gap-6 text-sm font-semibold">
+        <a href="index.html">Home</a>
+        <a href="database.html" class="text-blue-400 underline">Database</a>
+        <a href="analysis.html">Analysis</a>
+      </nav>
+      <div class="flex gap-2">
+        <button id="theme-btn" type="button" class="px-3 py-1 text-xs rounded border border-slate-500">Light Mode</button>
+        <button id="menu-btn" type="button" class="md:hidden px-3 py-1 text-xs rounded border border-slate-500">Menu</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 flex flex-col gap-2 text-sm">
+      <a href="index.html">Home</a>
+      <a href="database.html" class="text-blue-400 font-semibold">Database</a>
+      <a href="analysis.html">Analysis</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+    <section class="space-y-2">
+      <p class="text-xs font-semibold text-blue-400">DBMS · MySQL 8.0+ (3NF)</p>
+      <h1 class="text-3xl md:text-4xl font-bold">Relational Database: asteroid_db</h1>
+      <p class="text-sm">Normalized into 4 tables and 4 views covering 15,851 asteroids and 25,586 close approaches.</p>
+    </section>
+
+    <!-- 1. ER Diagram -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold">1. Entity-Relationship (ER) Diagram</h2>
+      <div class="card p-4 bg-white">
+        <img src="assets/img/er_diagram.png"
+             alt="ER Diagram of asteroid_db showing ASTEROID, CLOSE_APPROACH, APPROACH_EPOCH, and SEVERITY_LEVEL"
+             class="w-full max-h-96 object-contain mx-auto">
+      </div>
+    </section>
+
+    <!-- 2. Relational Schema & Views -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-bold">2. Relational Schema &amp; SQL Views</h2>
+        <div class="flex gap-2">
+          <button id="btn-tables" type="button" class="px-3 py-1 text-xs rounded bg-blue-600 text-white">4 Base Tables</button>
+          <button id="btn-views" type="button" class="px-3 py-1 text-xs rounded border border-slate-500">4 SQL Views</button>
+        </div>
+      </div>
+
+      <div id="panel-tables" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="card p-4 overflow-x-auto">
+          <h3 class="font-bold mb-2">asteroid (15,851 rows)</h3>
+          <table>
+            <thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead>
+            <tbody>
+              <tr><td>des</td><td>VARCHAR(10)</td><td>Primary Key</td></tr>
+              <tr><td>fullname</td><td>VARCHAR(30)</td><td>Unique</td></tr>
+              <tr><td>orbit_id</td><td>VARCHAR(8)</td><td>Not Null</td></tr>
+              <tr><td>h</td><td>DECIMAL(5,3)</td><td>Nullable</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card p-4 overflow-x-auto">
+          <h3 class="font-bold mb-2">approach_epoch (25,586 rows)</h3>
+          <table>
+            <thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead>
+            <tbody>
+              <tr><td>jd</td><td>DECIMAL(16,9)</td><td>Primary Key</td></tr>
+              <tr><td>cd</td><td>DATETIME</td><td>Not Null (TDB)</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card p-4 overflow-x-auto md:col-span-2">
+          <h3 class="font-bold mb-2">close_approach (25,586 rows)</h3>
+          <table>
+            <thead><tr><th>Column</th><th>Type</th><th>Key / Note</th></tr></thead>
+            <tbody>
+              <tr><td>des, jd</td><td>VARCHAR(10), DECIMAL(16,9)</td><td>Composite PK, FK to asteroid &amp; approach_epoch</td></tr>
+              <tr><td>dist, dist_min, dist_max</td><td>DOUBLE</td><td>Distances in AU</td></tr>
+              <tr><td>v_rel, v_inf</td><td>DOUBLE</td><td>Speeds in km/s (v_inf Nullable)</td></tr>
+              <tr><td>is_window_consistent</td><td>BOOLEAN</td><td>TRUE if dist_min &lt;= dist &lt;= dist_max</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card p-4 overflow-x-auto md:col-span-2">
+          <h3 class="font-bold mb-2">severity_level (4 rows)</h3>
+          <table>
+            <thead><tr><th>Column</th><th>Type</th><th>Key</th></tr></thead>
+            <tbody>
+              <tr><td>level_name</td><td>VARCHAR(10)</td><td>PK (Low, Moderate, High, Extreme)</td></tr>
+              <tr><td>min_score, max_score</td><td>TINYINT</td><td>Score range 0–8</td></tr>
+              <tr><td>description</td><td>VARCHAR(80)</td><td>Risk summary</td></tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <div id="panel-views" style="display: none;" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="card p-4"><h3 class="font-bold">v_approach_details</h3><p class="text-sm mt-1">Derives dist_moon, altitude_km, and diameter_m.</p></article>
+        <article class="card p-4"><h3 class="font-bold">v_approach_severity</h3><p class="text-sm mt-1">Computes mass_kg and energy_mt (where h is not null).</p></article>
+        <article class="card p-4"><h3 class="font-bold">v_approach_score</h3><p class="text-sm mt-1">Calculates energy_points (0–4) and close_points (0–4).</p></article>
+        <article class="card p-4"><h3 class="font-bold">v_approach_risk</h3><p class="text-sm mt-1">Attaches Low, Moderate, High, or Extreme label.</p></article>
+      </div>
+    </section>
+
+    <!-- 3. Sample Data Table -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold">3. Sample Data Table</h2>
+      <div class="card p-4 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="search-box" type="search" placeholder="Search asteroid name or date..." class="p-2 rounded border border-slate-500 bg-transparent text-sm">
+          <select id="level-box" class="p-2 rounded border border-slate-500 bg-slate-800 text-white text-sm">
+            <option value="all">All Severity Levels</option>
+            <option value="Extreme">Extreme</option>
+            <option value="High">High</option>
+            <option value="Moderate">Moderate</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table>
+            <thead>
+              <tr><th>des</th><th>fullname</th><th>cd</th><th>dist (LD)</th><th>v_rel</th><th>diameter (m)</th><th>level</th></tr>
+            </thead>
+            <tbody id="sample-body">
+              <tr><td>99942</td><td>99942 Apophis (2004 MN4)</td><td>2029-04-13 21:46</td><td>0.099</td><td>7.42</td><td>540.1</td><td class="text-red-400 font-semibold">Extreme (8/8)</td></tr>
+              <tr><td>153814</td><td>153814 (2001 WN5)</td><td>2028-06-26 05:23</td><td>0.647</td><td>10.22</td><td>780.7</td><td class="text-red-400 font-semibold">Extreme (7/8)</td></tr>
+              <tr><td>4179</td><td>4179 Toutatis (1989 AC)</td><td>2004-09-29 13:37</td><td>4.032</td><td>10.97</td><td>3093.7</td><td class="text-amber-400 font-semibold">High (6/8)</td></tr>
+              <tr><td>2020 VT4</td><td>(2020 VT4)</td><td>2020-11-13 17:21</td><td>0.018</td><td>13.43</td><td>7.2</td><td class="text-blue-400 font-semibold">Moderate (4/8)</td></tr>
+              <tr><td>2006 RH120</td><td>(2006 RH120)</td><td>2007-06-14 05:31</td><td>0.720</td><td>1.57</td><td>3.7</td><td class="text-blue-400 font-semibold">Moderate (3/8)</td></tr>
+              <tr><td>2018 AM12</td><td>(2018 AM12)</td><td>1960-01-09 14:30</td><td>11.102</td><td>11.38</td><td>208.2</td><td>Low (3/8)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. First 3 SQL Queries -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold">4. Demonstration SQL Queries (Q1–Q3)</h2>
+
+      <article class="card p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold">Q1. Row count of every base table</h3>
+          <button id="btn-q1" type="button" class="px-3 py-1 text-xs rounded bg-blue-600 text-white">Hide Output</button>
+        </div>
+        <pre class="sql-box"><code>SELECT 'asteroid' AS tbl, COUNT(*) AS n FROM asteroid
+UNION ALL SELECT 'approach_epoch', COUNT(*) FROM approach_epoch
+UNION ALL SELECT 'close_approach', COUNT(*) FROM close_approach;</code></pre>
+        <div id="out-q1" class="overflow-x-auto">
+          <table>
+            <thead><tr><th>tbl</th><th>n</th></tr></thead>
+            <tbody>
+              <tr><td>asteroid</td><td>15,851</td></tr>
+              <tr><td>approach_epoch</td><td>25,586</td></tr>
+              <tr><td>close_approach</td><td>25,586</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold">Q2. The 10 closest approaches ever recorded</h3>
+          <button id="btn-q2" type="button" class="px-3 py-1 text-xs rounded bg-blue-600 text-white">Hide Output</button>
+        </div>
+        <pre class="sql-box"><code>SELECT fullname, cd, ROUND(dist_moon, 3) AS moon_distances, ROUND(altitude_km) AS altitude_km
+FROM v_approach_details
+ORDER BY dist ASC
+LIMIT 10;</code></pre>
+        <div id="out-q2" class="overflow-x-auto">
+          <table>
+            <thead><tr><th>fullname</th><th>cd</th><th>moon_distances</th><th>altitude_km</th></tr></thead>
+            <tbody>
+              <tr><td>(2020 VT4)</td><td>2020-11-13 17:21</td><td>0.018</td><td>375</td></tr>
+              <tr><td>(2024 LH1)</td><td>2024-06-06 14:02</td><td>0.021</td><td>1,727</td></tr>
+              <tr><td>(2024 UG9)</td><td>2024-10-30 12:42</td><td>0.023</td><td>2,479</td></tr>
+              <tr><td>(2020 QG)</td><td>2020-08-16 04:09</td><td>0.024</td><td>2,946</td></tr>
+              <tr><td>(2021 UA1)</td><td>2021-10-25 03:07</td><td>0.025</td><td>3,056</td></tr>
+              <tr><td>(2023 BU)</td><td>2023-01-27 00:29</td><td>0.026</td><td>3,596</td></tr>
+              <tr><td>(2023 RS)</td><td>2023-09-07 14:26</td><td>0.027</td><td>3,990</td></tr>
+              <tr><td>(2011 CQ1)</td><td>2011-02-04 19:39</td><td>0.031</td><td>5,481</td></tr>
+              <tr><td>(2019 UN13)</td><td>2019-10-31 14:45</td><td>0.033</td><td>6,242</td></tr>
+              <tr><td>(2008 TS26)</td><td>2008-10-09 03:30</td><td>0.033</td><td>6,267</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold">Q3. Approaches inside the Moon's orbit (&lt; 1 LD) per decade</h3>
+          <button id="btn-q3" type="button" class="px-3 py-1 text-xs rounded bg-blue-600 text-white">Show Output</button>
+        </div>
+        <pre class="sql-box"><code>SELECT decade, COUNT(*) AS inside_moon_orbit
+FROM v_approach_details
+WHERE dist_moon &lt; 1
+GROUP BY decade
+ORDER BY decade;</code></pre>
+        <div id="out-q3" style="display: none;" class="overflow-x-auto">
+          <table>
+            <thead><tr><th>decade</th><th>inside_moon_orbit</th></tr></thead>
+            <tbody>
+              <tr><td>1960</td><td>7</td></tr>
+              <tr><td>1970</td><td>13</td></tr>
+              <tr><td>1980</td><td>8</td></tr>
+              <tr><td>1990</td><td>10</td></tr>
+              <tr><td>2000</td><td>97</td></tr>
+              <tr><td>2010</td><td>440</td></tr>
+              <tr><td>2020</td><td>650</td></tr>
+              <tr><td>2030</td><td>6</td></tr>
+              <tr><td>2040</td><td>9</td></tr>
+              <tr><td>2050</td><td>8</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="navbar mt-8">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between text-xs">
+      <p>Asteroid Close Approaches (1960–2060) · FSD I Project</p>
+      <div class="flex gap-4">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/database.js"></script>
+</body>
+</html>

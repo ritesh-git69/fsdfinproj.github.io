@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asteroid Close Approaches (1960-2060) - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-14">
+      <a href="index.html" class="font-bold text-blue-400">Asteroid Observatory</a>
+      <nav class="hidden md:flex gap-6 text-sm font-semibold">
+        <a href="index.html" class="text-blue-400 underline">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+      </nav>
+      <div class="flex gap-2">
+        <button id="theme-btn" type="button" class="px-3 py-1 text-xs rounded border border-slate-500">Light Mode</button>
+        <button id="menu-btn" type="button" class="md:hidden px-3 py-1 text-xs rounded border border-slate-500">Menu</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 flex flex-col gap-2 text-sm">
+      <a href="index.html" class="text-blue-400 font-semibold">Home</a>
+      <a href="database.html">Database</a>
+      <a href="analysis.html">Analysis</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- Title & Problem Statement -->
+    <section class="space-y-4">
+      <p class="text-xs font-semibold text-blue-400">FSD I · DBMS · EDA INTEGRATED PROJECT</p>
+      <h1 class="text-3xl md:text-5xl font-bold">Asteroid Close Approaches (1960–2060)</h1>
+
+      <article class="card p-5 space-y-2">
+        <h2 class="text-lg font-bold text-blue-400">Problem Statement</h2>
+        <p class="text-sm leading-relaxed">
+          Every day, asteroids pass within 0.05 AU (~19 Moon-distances) of Earth. Most are harmless, while a few are huge or pass inside satellite orbits.
+          <strong>How dangerous are a century of NASA/JPL flybys?</strong>
+          This website presents our MySQL database (<code>asteroid_db</code>) and Python Exploratory Data Analysis on one simple web app.
+        </p>
+      </article>
+
+      <div class="flex gap-3">
+        <a href="database.html" class="px-4 py-2 rounded bg-blue-600 text-white text-sm font-semibold">View Database</a>
+        <a href="analysis.html" class="px-4 py-2 rounded border border-slate-500 text-sm font-semibold">View Analysis</a>
+      </div>
+    </section>
+
+    <!-- Key Numbers -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <article class="card p-4">
+        <p class="text-xs text-blue-400 font-semibold">CLEANED FLYBYS</p>
+        <p class="text-2xl font-bold mt-1">25,574</p>
+      </article>
+      <article class="card p-4">
+        <p class="text-xs text-blue-400 font-semibold">UNIQUE ASTEROIDS</p>
+        <p class="text-2xl font-bold mt-1">15,843</p>
+      </article>
+      <article class="card p-4">
+        <p class="text-xs text-blue-400 font-semibold">MEDIAN SIZE</p>
+        <p class="text-2xl font-bold mt-1">24 m</p>
+      </article>
+      <article class="card p-4">
+        <p class="text-xs text-red-400 font-semibold">EXTREME / HIGH</p>
+        <p class="text-2xl font-bold mt-1 text-red-400">2 / 598</p>
+      </article>
+    </section>
+
+    <!-- Apophis Spotlight -->
+    <section class="card p-5 space-y-2">
+      <h2 class="text-lg font-bold text-red-400">Spotlight: 99942 Apophis (13 April 2029)</h2>
+      <p class="text-sm">
+        The only flyby scoring <strong>8/8 (Extreme)</strong>. It will pass <strong>38,011 km</strong> from Earth's centre (0.10 Moon-distances), closer than geostationary satellites (42,164 km), with ~540 m estimated diameter and 4,089 Mt hypothetical energy.
+      </p>
+    </section>
+
+    <!-- Team Members -->
+    <section class="space-y-3">
+      <h2 class="text-xl font-bold">Team Members (MIT Vishwaprayaag University · Div B - B2)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <article class="card p-4">
+          <p class="text-xs text-blue-400 font-semibold">SCFU125134</p>
+          <h3 class="text-base font-bold mt-1">Aaliya Ahmed</h3>
+          <p class="text-xs mt-1">DBMS Schema, ER Diagram &amp; Database Page</p>
+        </article>
+        <article class="card p-4">
+          <p class="text-xs text-blue-400 font-semibold">SCFU125113</p>
+          <h3 class="text-base font-bold mt-1">Ajit Rajput</h3>
+          <p class="text-xs mt-1">EDA Notebook, Charts &amp; Analysis Page</p>
+        </article>
+        <article class="card p-4">
+          <p class="text-xs text-blue-400 font-semibold">SCFU125126</p>
+          <h3 class="text-base font-bold mt-1">Ritesh Mengji</h3>
+          <p class="text-xs mt-1">CSS Styling, Home Page &amp; JS Interactivity</p>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="navbar mt-8">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between text-xs">
+      <p>Asteroid Close Approaches (1960–2060) · FSD I Project</p>
+      <div class="flex gap-4">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+/* Simple Stylesheet - No Gradients */
+
+body {
+  margin: 0;
+  background-color: #0f172a;
+  color: #f8fafc;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+}
+
+/* Light Mode */
+body.light {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* Cards & Navbar */
+.card, .navbar {
+  background-color: #1e293b;
+  border: 1px solid #334155;
+}
+
+.card {
+  border-radius: 10px;
+}
+
+body.light .card,
+body.light .navbar {
+  background-color: #ffffff;
+  border-color: #cbd5e1;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #334155;
+}
+
+body.light th,
+body.light td {
+  border-bottom: 1px solid #cbd5e1;
+}
+
+/* SQL Box */
+.sql-box {
+  background-color: #020617;
+  color: #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}

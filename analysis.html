@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asteroid Close Approaches (1960-2060) - Analysis</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="max-w-5xl mx-auto px-4 flex items-center justify-between h-14">
+      <a href="index.html" class="font-bold text-blue-400">Asteroid Observatory</a>
+      <nav class="hidden md:flex gap-6 text-sm font-semibold">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html" class="text-blue-400 underline">Analysis</a>
+      </nav>
+      <div class="flex gap-2">
+        <button id="theme-btn" type="button" class="px-3 py-1 text-xs rounded border border-slate-500">Light
+          Mode</button>
+        <button id="menu-btn" type="button"
+          class="md:hidden px-3 py-1 text-xs rounded border border-slate-500">Menu</button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 flex flex-col gap-2 text-sm">
+      <a href="index.html">Home</a>
+      <a href="database.html">Database</a>
+      <a href="analysis.html" class="text-blue-400 font-semibold">Analysis</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
+
+    <section class="space-y-2">
+      <p class="text-xs font-semibold text-blue-400">EDADV NumPy, pandas &amp; Matplotlib</p>
+      <h1 class="text-3xl md:text-4xl font-bold">Exploratory Data Analysis &amp; Findings</h1>
+      <p class="text-sm">Analysis of NASA/JPL Close Approach Data (1960–2059), estimating asteroid size, impact energy,
+        and a 0–8 severity score.</p>
+    </section>
+
+    <!-- 1. Dataset Description & Rubric -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <article class="card p-5 space-y-2">
+        <h2 class="text-lg font-bold">1. Dataset Description</h2>
+        <ul class="text-sm space-y-1 list-disc pl-5">
+          <li><strong>Source:</strong> NASA/JPL SBDB Close Approach API</li>
+          <li><strong>Size:</strong> 25,586 rows × 12 columns (25,574 cleaned)</li>
+          <li><strong>Range:</strong> 09 Jan 1960 – 29 Dec 2059 (&le; 0.05 AU)</li>
+          <li><strong>Cleaning:</strong> Dropped 5 rows missing <code>h</code> and 7 invalid distance windows.</li>
+          <li><strong>21 Missing <code>v_inf</code>:</strong> Earth-captured mini-moons (e.g. <code>2006 RH120</code>);
+            set to <code>0</code>.</li>
+        </ul>
+      </article>
+
+      <article class="card p-5 space-y-2 overflow-x-auto">
+        <h2 class="text-lg font-bold">2. Severity Score Rubric (0–8)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Points</th>
+              <th>Energy (Mt)</th>
+              <th>Distance (LD)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0</td>
+              <td>&le; 0.01 Mt</td>
+              <td>&gt; 10 LD</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>0.01 – 0.5 Mt</td>
+              <td>5 – 10 LD</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>0.5 – 15 Mt</td>
+              <td>1 – 5 LD</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>15 – 1,000 Mt</td>
+              <td>0.1 – 1 LD</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>&gt; 1,000 Mt</td>
+              <td>&le; 0.1 LD</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- 2. Original EDA Charts -->
+    <section class="space-y-4">
+      <h2 class="text-xl font-bold">3. Visual Analysis (Original EDA Charts)</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <article class="card p-4 space-y-2">
+          <h3 class="font-bold">Chart 1: Severity Score Distribution</h3>
+          <div class="bg-white rounded p-2">
+            <img src="assets/img/chart_severity.png" alt="Severity score distribution bar chart from 0 to 8"
+              class="w-full h-60 object-contain">
+          </div>
+          <p class="text-sm"><strong>Insight:</strong> 97.6% of flybys are Low (13,509) or Moderate (11,465). Only 598
+            reach High and 2 reach Extreme.</p>
+        </article>
+
+        <article class="card p-4 space-y-2">
+          <h3 class="font-bold">Chart 2: Danger Map (Distance vs. Size)</h3>
+          <div class="bg-white rounded p-2">
+            <img src="assets/img/chart_danger_map.png"
+              alt="Log-log scatter plot of miss distance vs size highlighting Apophis 2029"
+              class="w-full h-60 object-contain">
+          </div>
+          <p class="text-sm"><strong>Insight:</strong> Severe flybys sit top-left (big and close). Only Apophis (2029)
+            and 2001 WN5 (2028) are both large and sub-lunar.</p>
+        </article>
+
+        <article class="card p-4 space-y-2">
+          <h3 class="font-bold">Chart 3: Flybys per Decade</h3>
+          <div class="bg-white rounded p-2">
+            <img src="assets/img/chart_decades.png" alt="Bar chart of asteroid flybys per decade from 1960s to 2050s"
+              class="w-full h-60 object-contain">
+          </div>
+          <p class="text-sm"><strong>Insight:</strong> 59% of flybys fall in 2010–2029 due to better surveys. Light blue
+            bars (2030s+) include only known orbits.</p>
+        </article>
+
+        <article class="card p-4 space-y-2">
+          <h3 class="font-bold">Chart 4: Median Object Size (m)</h3>
+          <div class="bg-white rounded p-2">
+            <img src="assets/img/chart_median_size.png"
+              alt="Line chart showing median asteroid size dropping from 33.9 m to 20.3 m"
+              class="w-full h-60 object-contain">
+          </div>
+          <p class="text-sm"><strong>Insight:</strong> Median size dropped 40% (33.9 m to 20.3 m) — proving telescopes
+            improved rather than more asteroids appearing.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Hall of Fame Tabs -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-xl font-bold">4. Hall of Fame &amp; Repeat Visitors</h2>
+        <div class="flex gap-2">
+          <button id="tab-future" type="button" class="px-3 py-1 text-xs rounded bg-blue-600 text-white">Worst
+            Future</button>
+          <button id="tab-closest" type="button" class="px-3 py-1 text-xs rounded border border-slate-500">Closest
+            Ever</button>
+          <button id="tab-repeats" type="button" class="px-3 py-1 text-xs rounded border border-slate-500">Repeat
+            Visitors</button>
+        </div>
+      </div>
+
+      <div id="hof-future" class="card p-4 overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Object</th>
+              <th>Date</th>
+              <th>Distance</th>
+              <th>Size</th>
+              <th>Energy</th>
+              <th>Severity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>99942 Apophis (2004 MN4)</td>
+              <td>2029-04-13</td>
+              <td>0.10 LD</td>
+              <td>540 m</td>
+              <td>4,089 Mt</td>
+              <td class="text-red-400 font-semibold">Extreme (8/8)</td>
+            </tr>
+            <tr>
+              <td>153814 (2001 WN5)</td>
+              <td>2028-06-26</td>
+              <td>0.65 LD</td>
+              <td>781 m</td>
+              <td>17,581 Mt</td>
+              <td class="text-red-400 font-semibold">Extreme (7/8)</td>
+            </tr>
+            <tr>
+              <td>35396 (1997 XF11)</td>
+              <td>2028-10-26</td>
+              <td>2.42 LD</td>
+              <td>1,408 m</td>
+              <td>144,419 Mt</td>
+              <td class="text-amber-400 font-semibold">High (6/8)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="hof-closest" style="display: none;" class="card p-4 overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Object</th>
+              <th>Date</th>
+              <th>Altitude</th>
+              <th>Distance</th>
+              <th>Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(2020 VT4)</td>
+              <td>2020-11-13</td>
+              <td>375 km</td>
+              <td>0.018 LD</td>
+              <td>7 m</td>
+            </tr>
+            <tr>
+              <td>(2024 LH1)</td>
+              <td>2024-06-06</td>
+              <td>1,727 km</td>
+              <td>0.021 LD</td>
+              <td>2 m</td>
+            </tr>
+            <tr>
+              <td>(2024 UG9)</td>
+              <td>2024-10-30</td>
+              <td>2,479 km</td>
+              <td>0.023 LD</td>
+              <td>1 m</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="hof-repeats" style="display: none;" class="card p-4 overflow-x-auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Designation</th>
+              <th>Full Name</th>
+              <th>Visits</th>
+              <th>First Pass</th>
+              <th>Last Pass</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2020 PP1</td>
+              <td>(2020 PP1)</td>
+              <td>25</td>
+              <td>1960-09-14</td>
+              <td>2023-07-29</td>
+            </tr>
+            <tr>
+              <td>2010 VQ</td>
+              <td>(2010 VQ)</td>
+              <td>20</td>
+              <td>1962-10-30</td>
+              <td>2053-11-13</td>
+            </tr>
+            <tr>
+              <td>2022 YG</td>
+              <td>(2022 YG)</td>
+              <td>19</td>
+              <td>1960-07-27</td>
+              <td>2044-07-07</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Summary & Limitations -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <article class="card p-5 space-y-2">
+        <h2 class="text-lg font-bold">5. Key Findings</h2>
+        <ol class="text-sm space-y-1 list-decimal pl-5">
+          <li>Typical flyby is 24 m (~0.49 Mt, one Chelyabinsk).</li>
+          <li>Most severe future pass: Apophis on 13 Apr 2029 (8/8).</li>
+          <li>Closest pass ever: (2020 VT4) at 375 km altitude.</li>
+          <li>Only 2 Extreme and 598 High passes out of 25,574.</li>
+          <li>59% in 2010–2029 reflects better telescopes, not more rocks.</li>
+        </ol>
+      </article>
+      <article class="card p-5 space-y-2">
+        <h2 class="text-lg font-bold">Limitations</h2>
+        <ul class="text-sm space-y-1 list-disc pl-5">
+          <li>Size assumes albedo 0.14 (~2x uncertainty).</li>
+          <li>Energy is hypothetical; rocks &lt; 50 m usually airburst.</li>
+          <li>0–8 score is educational, not an impact probability.</li>
+          <li>Counts after 2030 include only known asteroids.</li>
+        </ul>
+      </article>
+    </section>
+
+  </main>
+
+  <footer class="navbar mt-8">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between text-xs">
+      <p>Asteroid Close Approaches (1960–2060) · FSD I Project</p>
+      <div class="flex gap-4">
+        <a href="index.html">Home</a>
+        <a href="database.html">Database</a>
+        <a href="analysis.html">Analysis</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/analysis.js"></script>
+</body>
+
+</html>
